@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GA.ME.SI - Pastas Caseras</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+GA.ME.SI - Pastas Caseras
+</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Italianno&display=swap"
+rel="stylesheet">
 
 <style>
 
@@ -54,29 +63,56 @@ h2{
 }
 
 .btn{
-    background:linear-gradient(135deg,#8b5a2b,#5c3a1e);
+    background:
+    linear-gradient(
+        135deg,
+        #8b5a2b,
+        #5c3a1e
+    );
+
     color:#f5f5f5;
+
     border:2px solid #3a2412;
+
     padding:14px 28px;
+
     font-size:18px;
+
     cursor:pointer;
+
     border-radius:8px;
+
     font-weight:bold;
+
     margin:10px 0;
-    background-image:url("img/textura-madera.jpg");
+
+    background-image:
+    url("img/textura-madera.jpg");
+
     background-size:cover;
+
     background-blend-mode:multiply;
+
     display:inline-block;
+
     text-decoration:none;
+
     transition:.25s ease;
 }
 
 .btn:hover{
+
     transform:scale(1.06);
-    background:rgba(255,255,255,.20);
+
+    background:rgba(
+        255,
+        255,
+        255,
+        .20
+    );
+
     color:#ffd27f;
 }
-
 .acordeon{
     background:rgba(0,0,0,.55);
     border-radius:10px;
@@ -219,288 +255,365 @@ h2{
     background:#4CAF50;
 }
 
-/* ======== MOVILES CORREGIDO ======== */
+/* ==========================
+   LISTA FLOTANTE PRECIOS
+========================== */
+
+.boton-precios{
+    position:fixed;
+    left:20px;
+    bottom:20px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#d4af37;
+    color:#000;
+    border:none;
+    cursor:pointer;
+    font-size:30px;
+    font-weight:bold;
+    z-index:99999;
+    box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+.boton-precios:hover{
+    transform:scale(1.1);
+}
+
+.panel-precios{
+    position:fixed;
+    left:20px;
+    bottom:105px;
+    width:320px;
+    max-width:90%;
+    display:none;
+    background:rgba(0,0,0,.95);
+    border:2px solid #d4af37;
+    border-radius:15px;
+    padding:20px;
+    z-index:99999;
+}
+
+.panel-precios h3{
+    color:#E6C75A;
+    margin-top:0;
+}
+
+.panel-precios ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.panel-precios li{
+    padding:8px 0;
+    border-bottom:1px solid
+    rgba(255,255,255,.1);
+}
+
+.cerrar-precios{
+    margin-top:15px;
+    background:#d4af37;
+    border:none;
+    color:#000;
+    font-weight:bold;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+/* ======== MOVILES ======== */
 
 @media (max-width:768px){
 
     .btn,
     a.btn{
+
         display:block !important;
+
         width:100% !important;
+
         font-size:20px !important;
+
         padding:14px 18px !important;
+
         margin:10px 0 !important;
+
         border-radius:12px !important;
+
         text-align:center !important;
     }
 
     .fila-botones{
+
         display:flex !important;
+
         flex-direction:row !important;
+
         flex-wrap:wrap !important;
+
         justify-content:center !important;
+
         gap:10px !important;
+
         width:100% !important;
     }
 
     .fila-botones button{
+
         width:auto !important;
+
         min-width:130px;
+
         font-size:14px !important;
+
         padding:10px 12px !important;
+
         border-radius:10px !important;
+
         margin:0 !important;
+
         flex:0 0 auto;
     }
 
     .foto-container img{
+
         max-width:100%;
     }
 
     .boton-musica{
+
         width:55px;
         height:55px;
         font-size:22px;
         bottom:15px;
         right:15px;
     }
+
+    .boton-precios{
+
+        width:55px;
+        height:55px;
+        font-size:22px;
+        left:15px;
+        bottom:15px;
+    }
+
+    .panel-precios{
+
+        width:260px;
+        left:15px;
+        bottom:85px;
+    }
 }
 
-/* ======== POPUP PROMO ======== */
+/* ======== POPUP PROMOCIÓN ======== */
 
 .promo-popup{
+
     position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
+
+    inset:0;
+
     background:rgba(0,0,0,.75);
+
     display:flex;
+
     justify-content:center;
+
     align-items:center;
+
     z-index:999999;
 }
 
 .promo-box{
+
     background:rgba(20,10,5,.95);
+
     border:2px solid #d4af37;
+
     border-radius:20px;
+
     padding:30px;
+
     width:90%;
+
     max-width:500px;
+
     text-align:center;
+
     color:white;
+
     box-shadow:0 0 30px rgba(0,0,0,.8);
 }
 
 .promo-deco{
+
     font-size:35px;
+
     margin-bottom:15px;
 }
 
 .promo-box h2{
+
     color:#E6C75A;
+
     font-size:36px;
+
     margin-bottom:15px;
 }
 
 .promo-frase{
+
     font-size:18px;
+
     margin-bottom:20px;
 }
 
 .promo-oferta{
-    background:rgba(255,255,255,.08);
+
+    background:rgba(
+        255,
+        255,
+        255,
+        .08
+    );
+
     padding:20px;
+
     border-radius:12px;
+
     margin-bottom:20px;
+
     font-size:22px;
 }
 
 .precio{
+
     color:#ffd27f;
+
     font-size:42px;
+
     font-weight:bold;
 }
 
 #cerrar-popup{
+
     background:#d4af37;
+
     border:none;
+
     padding:12px 25px;
+
     border-radius:10px;
+
     font-size:17px;
+
     font-weight:bold;
+
     cursor:pointer;
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>GA.ME.SI</h1>
+<h1>
+GA.ME.SI
+</h1>
 
-<h2>Boutique de Pastas Gourmet.</h2>
+<h2>
+Boutique de Pastas Gourmet
+</h2>
 
-<audio id="musica-fondo" autoplay loop muted>
-    <source src="audio/musica.mp3" type="audio/mpeg">
+<audio
+id="musica-fondo"
+autoplay
+loop
+muted>
+
+<source
+src="audio/musica.mp3"
+type="audio/mpeg">
+
 </audio>
 
-<button class="btn" id="btn-especialidades">
-    Nuestras especialidades
+<button
+class="btn"
+id="btn-especialidades">
+
+Nuestras especialidades
+
 </button>
 
 <a
-   class="btn"
-   href="https://wa.me/5491132883615?text=Me%20gustaría%20encargarte%20..."
-   target="_blank">
-    Hacenos tu pedido por WhatsApp
+class="btn"
+href="https://wa.me/5491132883615?text=Hola%20GA.ME.SI,%20me%20gustaría%20hacer%20un%20pedido"
+target="_blank">
+
+Hacenos tu pedido por WhatsApp
+
 </a>
 
-<button class="btn" id="btn-recetas">
-    Aquí te dejamos algunas recetas GA.ME.SI
+<button
+class="btn"
+id="btn-recetas">
+
+Aquí te dejamos algunas recetas GA.ME.SI
+
 </button>
 
-<div class="acordeon"
-     id="acordeon-especialidades"
-     style="display:none;">
+<div
+class="acordeon"
+id="acordeon-especialidades"
+style="display:none;">
+<div class="acordeon-item">
 
-    <div class="acordeon-item">
-
-        <div class="acordeon-titulo">
-            Sorrentinos
-        </div>
-
-        <div class="acordeon-contenido">
-
-            <div class="fila-botones">
-
-                <button data-fotos="muzzarela1.jpg,muzzarela2.jpg,muzzarela3.jpg">
-                    Muzzarela y jamón
-                </button>
-
-                <button data-fotos="pollo-verdura1.jpg,pollo-verdura2.jpg,pollo-verdura3.jpg">
-                    Pollo y verdura
-                </button>
-
-                <button data-fotos="sorrentinos-verduras1.jpg,sorrentinos-verduras2.jpg">
-                    Verduras
-                </button>
-
-                <button data-fotos="carne-desmechada1.jpg,carne-desmechada2.jpg,carne-desmechada3.jpg">
-                    Carne desmechada
-                </button>
-
-                <button data-fotos="pescado1.jpg,pescado2.jpg,pescado3.jpg">
-   		    Pescado
-		</button>
-
-            </div>
-
-        </div>
-
+    <div class="acordeon-titulo">
+        Sorrentinos
     </div>
 
-    <div class="acordeon-item">
+    <div class="acordeon-contenido">
 
-        <div class="acordeon-titulo">
-            Agnolotis
-        </div>
+        <div class="fila-botones">
 
-        <div class="acordeon-contenido">
+            <button
+            data-fotos="muzzarela1.jpg,muzzarela2.jpg,muzzarela3.jpg">
 
-            <div class="fila-botones">
+                Muzzarela y jamón
 
-                <button data-fotos="agnolotis-ricota-nuez1.jpg,agnolotis-ricota-nuez2.jpg,agnolotis-        ricota-nuez3.jpg">
-              Ricota y nuez
-             </button>
-            </div>
+            </button>
 
-        </div>
+            <button
+            data-fotos="pollo-verdura1.jpg,pollo-verdura2.jpg,pollo-verdura3.jpg">
 
-    </div>
+                Pollo y verdura
 
-    <div class="acordeon-item">
+            </button>
 
-        <div class="acordeon-titulo">
-            Panzottis
-        </div>
+            <button
+            data-fotos="sorrentinos-verduras1.jpg,sorrentinos-verduras2.jpg">
 
-        <div class="acordeon-contenido">
+                Verduras
 
-            <div class="fila-botones">
+            </button>
 
-                <div class="fila-botones">
-                   <button data-fotos="panzoti1.png,panzoti2.jpg,panzoti3.jpg">
-                      Panzottis clásicos
-                       </button>
-            </div>
+            <button
+            data-fotos="carne-desmechada1.jpg,carne-desmechada2.jpg,carne-desmechada3.jpg">
 
-        </div>
+                Carne desmechada
 
-    </div>
+            </button>
 
-    <div class="acordeon-item">
+            <button
+            data-fotos="pescado1.jpg,pescado2.jpg,pescado3.jpg">
 
-        <div class="acordeon-titulo">
-            Tallarines
-        </div>
+                Pescado
 
-        <div class="acordeon-contenido">
-
-            <div class="fila-botones">
-
-                <button data-fotos="tallarines1.jpg,tallarines2.jpg,tallarines3.jpg">
-                    Tallarines frescos
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="acordeon-item">
-
-        <div class="acordeon-titulo">
-            Malfatti
-        </div>
-
-        <div class="acordeon-contenido">
-
-            <div class="fila-botones">
-
-                <button data-fotos="malfatti-papas.jpg">
-                    Malfatti de papas
-                </button>
-
-                <button data-fotos="malfatti-verduras.jpg">
-                    Malfatti de verduras
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="acordeon-item">
-
-        <div class="acordeon-titulo">
-            Extras Gourmet
-        </div>
-
-        <div class="acordeon-contenido">
-
-            <div class="fila-botones">
-
-                <button data-fotos="berenjenas1.jpg,berenjenas2.jpg,berenjenas3.jpg">
-                    No te pierdas de probar nuestras berenjenas al escabeche
-                </button>
-
-            </div>
+            </button>
 
         </div>
 
@@ -508,11 +621,137 @@ h2{
 
 </div>
 
-<!-- ACORDEON RECETAS -->
+<div class="acordeon-item">
 
-<div class="acordeon"
-     id="acordeon-recetas"
-     style="display:none;">
+    <div class="acordeon-titulo">
+        Agnolotis
+    </div>
+
+    <div class="acordeon-contenido">
+
+        <div class="fila-botones">
+
+            <button
+            data-fotos="agnolotis-ricota-nuez1.jpg,agnolotis-ricota-nuez2.jpg,agnolotis-ricota-nuez3.jpg">
+
+                Ricota y nuez
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="acordeon-item">
+
+    <div class="acordeon-titulo">
+        Panzottis
+    </div>
+
+    <div class="acordeon-contenido">
+
+        <div class="fila-botones">
+
+            <button
+            data-fotos="panzoti1.png,panzoti2.jpg,panzoti3.jpg">
+
+                Panzottis clásicos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="acordeon-item">
+
+    <div class="acordeon-titulo">
+        Tallarines
+    </div>
+
+    <div class="acordeon-contenido">
+
+        <div class="fila-botones">
+
+            <button
+            data-fotos="tallarines1.jpg,tallarines2.jpg,tallarines3.jpg">
+
+                Tallarines frescos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="acordeon-item">
+
+    <div class="acordeon-titulo">
+        Malfatti
+    </div>
+
+    <div class="acordeon-contenido">
+
+        <div class="fila-botones">
+
+            <button
+            data-fotos="malfatti-papas.jpg">
+
+                Malfatti de papas
+
+            </button>
+
+            <button
+            data-fotos="malfatti-verduras.jpg">
+
+                Malfatti de verduras
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="acordeon-item">
+
+    <div class="acordeon-titulo">
+        Extras Gourmet
+    </div>
+
+    <div class="acordeon-contenido">
+
+        <div class="fila-botones">
+
+            <button
+            data-fotos="berenjenas1.jpg,berenjenas2.jpg,berenjenas3.jpg">
+
+                No te pierdas de probar nuestras berenjenas al escabeche
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- FIN ESPECIALIDADES -->
+<!-- ACORDEÓN RECETAS -->
+
+<div
+class="acordeon"
+id="acordeon-recetas"
+style="display:none;">
 
     <div class="acordeon-item">
 
@@ -524,20 +763,36 @@ h2{
 
             <div class="fila-botones">
 
-                <button class="btn-receta" data-receta="1">
+                <button
+                class="btn-receta"
+                data-receta="1">
+
                     Receta 1
+
                 </button>
 
-                <button class="btn-receta" data-receta="2">
+                <button
+                class="btn-receta"
+                data-receta="2">
+
                     Receta 2
+
                 </button>
 
-                <button class="btn-receta" data-receta="3">
+                <button
+                class="btn-receta"
+                data-receta="3">
+
                     Receta 3
+
                 </button>
 
-                <button class="btn-receta" data-receta="4">
+                <button
+                class="btn-receta"
+                data-receta="4">
+
                     Receta 4
+
                 </button>
 
             </div>
@@ -548,35 +803,116 @@ h2{
 
 </div>
 
-<div id="foto-container" class="foto-container"></div>
+<!-- CONTENEDOR DE FOTOS -->
+
+<div
+id="foto-container"
+class="foto-container">
 
 </div>
 
-<button class="boton-musica" id="activar-sonido">
+</div>
+
+<!-- BOTÓN MÚSICA -->
+
+<button
+class="boton-musica"
+id="activar-sonido">
+
 🎵
+
 </button>
 
-<!-- POPUP PROMOCION -->
+<!-- BOTÓN PRECIOS -->
 
-<div id="promo-popup" class="promo-popup">
+<button
+class="boton-precios"
+id="abrir-precios">
+
+💲
+
+</button>
+
+<!-- PANEL FLOTANTE PRECIOS -->
+
+<div
+class="panel-precios"
+id="panel-precios">
+
+    <h3>
+        Lista de Precios
+    </h3>
+
+    <ul>
+
+        <li>
+            🍝 Sorrentinos ........ $4.900
+        </li>
+
+        <li>
+            🍝 Agnolotis .......... $4.700
+        </li>
+
+        <li>
+            🍝 Panzottis .......... $4.500
+        </li>
+
+        <li>
+            🍝 Tallarines ......... $3.900
+        </li>
+
+        <li>
+            🍝 Malfatti ........... $4.200
+        </li>
+
+        <li>
+            🍆 Berenjenas ......... $3.500
+        </li>
+
+    </ul>
+
+    <button
+    class="cerrar-precios"
+    id="cerrar-precios">
+
+        Cerrar
+
+    </button>
+
+</div>
+
+<!-- POPUP PROMOCIÓN -->
+
+<div
+id="promo-popup"
+class="promo-popup">
 
     <div class="promo-box">
 
         <div class="promo-deco">
+
             🍝 ✨ 🍷
+
         </div>
 
         <h2>
+
             Date el gusto que merecés
+
         </h2>
 
         <p class="promo-frase">
-            Pastas artesanales elaboradas con pasión.
+
+            Pastas artesanales
+            elaboradas con pasión.
+
         </p>
 
         <div class="promo-oferta">
 
-            <strong>PROMO ESPECIAL</strong>
+            <strong>
+                PROMO ESPECIAL
+            </strong>
 
             <br><br>
 
@@ -589,142 +925,236 @@ h2{
             <br><br>
 
             <span class="precio">
+
                 $4.900
+
             </span>
 
         </div>
 
         <button id="cerrar-popup">
+
             Cerrar
+
         </button>
 
     </div>
 
 </div>
 
-<div class="modal" id="modal">
-    <div class="modal-content" id="modal-content"></div>
+<!-- MODAL RECETAS -->
+
+<div
+class="modal"
+id="modal">
+
+    <div
+    class="modal-content"
+    id="modal-content">
+
+    </div>
+
 </div>
 
 <script>
-
 const btnEspecialidades =
-document.getElementById("btn-especialidades");
+document.getElementById(
+    "btn-especialidades"
+);
 
 const btnRecetas =
-document.getElementById("btn-recetas");
+document.getElementById(
+    "btn-recetas"
+);
 
 const acordeonEspecialidades =
-document.getElementById("acordeon-especialidades");
+document.getElementById(
+    "acordeon-especialidades"
+);
 
 const acordeonRecetas =
-document.getElementById("acordeon-recetas");
+document.getElementById(
+    "acordeon-recetas"
+);
 
-btnEspecialidades.addEventListener("click", () => {
+/* ==========================
+   BOTONES PRINCIPALES
+========================== */
+
+btnEspecialidades
+.addEventListener("click",()=>{
 
     acordeonEspecialidades.style.display =
     acordeonEspecialidades.style.display === "block"
     ? "none"
     : "block";
 
-    acordeonRecetas.style.display = "none";
+    acordeonRecetas.style.display =
+    "none";
 
 });
 
-btnRecetas.addEventListener("click", () => {
+btnRecetas
+.addEventListener("click",()=>{
 
     acordeonRecetas.style.display =
     acordeonRecetas.style.display === "block"
     ? "none"
     : "block";
 
-    acordeonEspecialidades.style.display = "none";
+    acordeonEspecialidades.style.display =
+    "none";
 
 });
+
+/* ==========================
+   ACORDEONES
+========================== */
 
 document
-.querySelectorAll(".acordeon-titulo")
-.forEach(titulo => {
+.querySelectorAll(
+    ".acordeon-titulo"
+)
+.forEach(titulo=>{
 
-    titulo.addEventListener("click", () => {
+    titulo.addEventListener(
+        "click",
+        ()=>{
 
-        const contenido =
-        titulo.nextElementSibling;
+            const contenido =
+            titulo.nextElementSibling;
 
-        document
-        .querySelectorAll(".acordeon-contenido")
-        .forEach(c => {
+            document
+            .querySelectorAll(
+                ".acordeon-contenido"
+            )
+            .forEach(c=>{
 
-            if(c !== contenido){
-                c.style.maxHeight = null;
-            }
+                if(
+                    c !== contenido
+                ){
 
-        });
+                    c.style.maxHeight =
+                    null;
 
-        contenido.style.maxHeight =
-        contenido.style.maxHeight
-        ? null
-        : contenido.scrollHeight + "px";
+                }
 
-    });
+            });
+
+            contenido.style.maxHeight =
+            contenido.style.maxHeight
+            ? null
+            : contenido.scrollHeight
+            + "px";
+
+        }
+    );
 
 });
+
+/* ==========================
+   GALERIA DE FOTOS
+========================== */
 
 const fotoContainer =
-document.getElementById("foto-container");
+document.getElementById(
+    "foto-container"
+);
 
 document
-.querySelectorAll("[data-fotos]")
-.forEach(btn => {
+.querySelectorAll(
+    "[data-fotos]"
+)
+.forEach(btn=>{
 
-    btn.addEventListener("click", () => {
+    btn.addEventListener(
+        "click",
+        ()=>{
 
-        const fotos =
-        btn.getAttribute("data-fotos").split(",");
+            const fotos =
+            btn
+            .getAttribute(
+                "data-fotos"
+            )
+            .split(",");
 
-        let html = "";
+            let html = "";
 
-        fotos.forEach(f => {
+            fotos.forEach(f=>{
+
+                html += `
+                <img
+                src="img/${f.trim()}"
+                alt="Producto GA.ME.SI">
+                `;
+
+            });
 
             html += `
-                <img src="img/${f.trim()}" alt="">
+            <button
+            id="cerrar-foto">
+
+            Cerrar fotos ✖
+
+            </button>
             `;
 
-        });
+            fotoContainer.innerHTML =
+            html;
 
-        html += `
-            <button id="cerrar-foto">
-                Cerrar fotos ✖
-            </button>
-        `;
+            document
+            .getElementById(
+                "cerrar-foto"
+            )
+            .addEventListener(
+                "click",
+                ()=>{
 
-        fotoContainer.innerHTML = html;
+                    fotoContainer.innerHTML =
+                    "";
 
-        document
-        .getElementById("cerrar-foto")
-        .addEventListener("click", () => {
+                }
+            );
 
-            fotoContainer.innerHTML = "";
-
-        });
-
-    });
+        }
+    );
 
 });
 
-fotoContainer.addEventListener("click", e => {
+fotoContainer
+.addEventListener(
+    "click",
+    e=>{
 
-    if(e.target.tagName === "IMG"){
-        e.target.classList.toggle("activa");
+        if(
+            e.target.tagName
+            === "IMG"
+        ){
+
+            e.target
+            .classList
+            .toggle(
+                "activa"
+            );
+
+        }
+
     }
+);
 
-});
+/* ==========================
+   MODAL RECETAS
+========================== */
 
 const modal =
-document.getElementById("modal");
+document.getElementById(
+    "modal"
+);
 
 const modalContent =
-document.getElementById("modal-content");
+document.getElementById(
+    "modal-content"
+);
 
 const recetas = {
 
@@ -804,100 +1234,292 @@ Mezclar con los agnolotis.
 Servir caliente.
 </p>
 `
-
 };
+/* ==========================
+   BOTONES RECETAS
+========================== */
 
 document
 .querySelectorAll(".btn-receta")
-.forEach(btn => {
+.forEach(btn=>{
 
-    btn.addEventListener("click", () => {
+    btn.addEventListener(
+        "click",
+        ()=>{
 
-        const id =
-        btn.getAttribute("data-receta");
+            const id =
+            btn.getAttribute(
+                "data-receta"
+            );
 
-        modalContent.innerHTML =
-        recetas[id] +
-        `
-        <button class="close-modal">
+            modalContent.innerHTML =
+
+            recetas[id]
+
+            +
+
+            `
+            <button
+            class="close-modal">
+
             Cerrar
-        </button>
-        `;
 
-        modal.style.display = "flex";
+            </button>
+            `;
 
-        document
-        .querySelector(".close-modal")
-        .addEventListener("click", () => {
+            modal.style.display =
+            "flex";
 
-            modal.style.display = "none";
+            const cerrarModal =
+            document.querySelector(
+                ".close-modal"
+            );
 
-        });
+            if(cerrarModal){
 
-    });
+                cerrarModal
+                .addEventListener(
+                    "click",
+                    ()=>{
+
+                        modal.style.display =
+                        "none";
+
+                    }
+                );
+
+            }
+
+        }
+    );
 
 });
 
-modal.addEventListener("click", e => {
+/* ==========================
+   CERRAR MODAL
+========================== */
 
-    if(e.target === modal){
-        modal.style.display = "none";
-    }
+modal
+.addEventListener(
+    "click",
+    e=>{
 
-});
+        if(
+            e.target === modal
+        ){
 
-/* =======================
-   CONTROL DE MUSICA
-======================= */
-
-const musica =
-document.getElementById("musica-fondo");
-
-const botonMusica =
-document.getElementById("activar-sonido");
-
-if(botonMusica){
-
-    botonMusica.addEventListener("click", () => {
-
-        if(musica.muted){
-
-            musica.muted = false;
-            musica.play();
-
-            botonMusica.innerHTML = "🔊";
-            botonMusica.classList.add("activo");
-
-        }else{
-
-            musica.muted = true;
-
-            botonMusica.innerHTML = "🎵";
-            botonMusica.classList.remove("activo");
+            modal.style.display =
+            "none";
 
         }
 
-    });
+    }
+);
+
+/* ==========================
+   CONTROL DE MUSICA
+========================== */
+
+const musica =
+document.getElementById(
+    "musica-fondo"
+);
+
+const botonMusica =
+document.getElementById(
+    "activar-sonido"
+);
+
+if(botonMusica){
+
+    botonMusica
+    .addEventListener(
+        "click",
+        ()=>{
+
+            if(
+                musica.muted
+            ){
+
+                musica.muted =
+                false;
+
+                musica.play()
+                .catch(error=>{
+
+                    console.log(
+                        "Autoplay bloqueado:",
+                        error
+                    );
+
+                });
+
+                botonMusica.innerHTML =
+                "🔊";
+
+                botonMusica
+                .classList
+                .add(
+                    "activo"
+                );
+
+            }
+
+            else{
+
+                musica.muted =
+                true;
+
+                botonMusica.innerHTML =
+                "🎵";
+
+                botonMusica
+                .classList
+                .remove(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
 
 }
 
-/* POPUP PROMOCION */
+/* ==========================
+   PANEL DE PRECIOS
+========================== */
+
+const abrirPrecios =
+document.getElementById(
+    "abrir-precios"
+);
+
+const panelPrecios =
+document.getElementById(
+    "panel-precios"
+);
+
+const cerrarPrecios =
+document.getElementById(
+    "cerrar-precios"
+);
+
+if(abrirPrecios){
+
+    abrirPrecios
+    .addEventListener(
+        "click",
+        ()=>{
+
+            panelPrecios.style.display =
+
+            panelPrecios.style.display
+            === "block"
+
+            ?
+
+            "none"
+
+            :
+
+            "block";
+
+        }
+    );
+
+}
+
+if(cerrarPrecios){
+
+    cerrarPrecios
+    .addEventListener(
+        "click",
+        ()=>{
+
+            panelPrecios.style.display =
+            "none";
+
+        }
+    );
+
+}
+/* ==========================
+   POPUP PROMOCIÓN
+========================== */
 
 const popupPromo =
-document.getElementById("promo-popup");
+document.getElementById(
+    "promo-popup"
+);
 
 const cerrarPopup =
-document.getElementById("cerrar-popup");
+document.getElementById(
+    "cerrar-popup"
+);
 
-cerrarPopup.addEventListener("click", () => {
+if(cerrarPopup){
 
-    popupPromo.style.display = "none";
+    cerrarPopup
+    .addEventListener(
+        "click",
+        ()=>{
 
-});
+            popupPromo.style.display =
+            "none";
+
+        }
+    );
+
+}
+
+/* ==========================
+   TECLA ESC
+========================== */
+
+document
+.addEventListener(
+    "keydown",
+    e=>{
+
+        if(
+            e.key === "Escape"
+        ){
+
+            modal.style.display =
+            "none";
+
+            panelPrecios.style.display =
+            "none";
+
+            popupPromo.style.display =
+            "none";
+
+        }
+
+    }
+);
+
+/* ==========================
+   INICIALIZACIÓN SEGURA
+========================== */
+
+window
+.addEventListener(
+    "load",
+    ()=>{
+
+        console.log(
+            "GA.ME.SI cargado correctamente"
+        );
+
+    }
+);
 
 </script>
 
 </body>
+
 </html>
 
 
