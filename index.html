@@ -62,7 +62,7 @@ h2{
     cursor:pointer;
     border-radius:8px;
     font-weight:bold;
-    margin:10px 0;
+    margin:10px 4px;
     background-image:url("img/textura-madera.jpg");
     background-size:cover;
     background-blend-mode:multiply;
@@ -117,7 +117,8 @@ h2{
     padding:15px 0;
 }
 
-.fila-botones button{
+.fila-botones button,
+.fila-botones a.btn-aliado{
     background:rgba(255,255,255,.08);
     border:none;
     color:#f5f5f5;
@@ -126,9 +127,12 @@ h2{
     padding:12px 18px;
     font-size:18px;
     border-radius:6px;
+    text-decoration:none;
+    display:inline-block;
 }
 
-.fila-botones button:hover{
+.fila-botones button:hover,
+.fila-botones a.btn-aliado:hover{
     transform:scale(1.06);
     background:rgba(255,255,255,.20);
     color:#ffd27f;
@@ -158,6 +162,7 @@ h2{
     border-radius:6px;
     cursor:pointer;
     margin-top:15px;
+    color:#fff;
 }
 
 .modal{
@@ -189,6 +194,7 @@ h2{
     border-radius:6px;
     cursor:pointer;
     margin-top:15px;
+    color:#fff;
 }
 
 .boton-musica{
@@ -219,6 +225,77 @@ h2{
     background:#4CAF50;
 }
 
+/* ======== BOTON Y LISTA DE PRECIOS ======== */
+
+.boton-precios{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:rgba(0,0,0,.85);
+    color:#E6C75A;
+    border:2px solid #E6C75A;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 15px rgba(0,0,0,.5);
+    transition:.3s;
+}
+
+.boton-precios:hover{
+    transform:scale(1.1);
+    background:rgba(230,199,90,.2);
+}
+
+.lista-precios{
+    display:none;
+    position:fixed;
+    bottom:100px;
+    left:20px;
+    background:rgba(20,10,5,.95);
+    border:2px solid #d4af37;
+    border-radius:14px;
+    padding:18px 22px;
+    color:#fff;
+    z-index:99999;
+    box-shadow:0 8px 25px rgba(0,0,0,.8);
+    max-width:360px;
+    text-align:left;
+}
+
+.lista-precios h3{
+    margin:0 0 12px 0;
+    color:#E6C75A;
+    font-size:20px;
+    border-bottom:1px solid rgba(212,175,55,.4);
+    padding-bottom:6px;
+}
+
+.lista-precios p{
+    margin:8px 0;
+    font-size:16px;
+    line-height:1.4;
+}
+
+.lista-precios span.precio-item{
+    color:#ffd27f;
+    font-weight:bold;
+}
+
+.lista-precios .nota-verde{
+    color:#4CAF50;
+    font-weight:bold;
+    margin-bottom:12px;
+    padding-bottom:8px;
+    border-bottom:1px dashed rgba(255,255,255,.2);
+}
+
 /* ======== MOVILES CORREGIDO ======== */
 
 @media (max-width:768px){
@@ -232,6 +309,7 @@ h2{
         margin:10px 0 !important;
         border-radius:12px !important;
         text-align:center !important;
+        box-sizing:border-box;
     }
 
     .fila-botones{
@@ -243,7 +321,8 @@ h2{
         width:100% !important;
     }
 
-    .fila-botones button{
+    .fila-botones button,
+    .fila-botones a.btn-aliado{
         width:auto !important;
         min-width:130px;
         font-size:14px !important;
@@ -263,6 +342,21 @@ h2{
         font-size:22px;
         bottom:15px;
         right:15px;
+    }
+
+    .boton-precios{
+        width:55px;
+        height:55px;
+        font-size:11px;
+        bottom:15px;
+        left:15px;
+    }
+
+    .lista-precios{
+        bottom:80px;
+        left:15px;
+        right:15px;
+        max-width:none;
     }
 }
 
@@ -363,6 +457,10 @@ h2{
     Aquí te dejamos algunas recetas GA.ME.SI
 </button>
 
+<button class="btn" id="btn-aliados">
+    Nuestros aliados comerciales
+</button>
+
 <div class="acordeon"
      id="acordeon-especialidades"
      style="display:none;">
@@ -394,8 +492,8 @@ h2{
                 </button>
 
                 <button data-fotos="pescado1.jpg,pescado2.jpg,pescado3.jpg">
-   		    Pescado
-		</button>
+                    Pescado
+                </button>
 
             </div>
 
@@ -413,9 +511,9 @@ h2{
 
             <div class="fila-botones">
 
-                <button data-fotos="agnolotis-ricota-nuez1.jpg,agnolotis-ricota-nuez2.jpg,agnolotis-        ricota-nuez3.jpg">
-              Ricota y nuez
-             </button>
+                <button data-fotos="agnolotis-ricota-nuez1.jpg,agnolotis-ricota-nuez2.jpg,agnolotis-ricota-nuez3.jpg">
+                    Ricota y nuez
+                </button>
             </div>
 
         </div>
@@ -431,11 +529,9 @@ h2{
         <div class="acordeon-contenido">
 
             <div class="fila-botones">
-
-                <div class="fila-botones">
-                   <button data-fotos="panzoti1.png,panzoti2.jpg,panzoti3.jpg">
-                      Panzottis clásicos
-                       </button>
+                <button data-fotos="panzoti1.png,panzoti2.jpg,panzoti3.jpg">
+                    Panzottis clásicos
+                </button>
             </div>
 
         </div>
@@ -548,8 +644,56 @@ h2{
 
 </div>
 
+<!-- ACORDEON ALIADOS COMERCIALES -->
+
+<div class="acordeon"
+     id="acordeon-aliados"
+     style="display:none;">
+
+    <div class="acordeon-item">
+
+        <div class="acordeon-titulo">
+            Nuestros aliados comerciales
+        </div>
+
+        <div class="acordeon-contenido" style="max-height:200px;">
+
+            <div class="fila-botones">
+
+                <a class="btn-aliado"
+                   href="https://www.google.com/maps/place/CJPOLLERIA/@-34.408706,-58.8771613,17z/data=!3m1!4b1!4m6!3m5!1s0x95bc9d1632196aa9:0xbbd7184166ddd105!8m2!3d-34.408706!4d-58.8771613!16s%2Fg%2F11_0hj3mvy?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    CJ POLLERIA 📍
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 <div id="foto-container" class="foto-container"></div>
 
+</div>
+
+<!-- BOTON Y LISTA DE PRECIOS -->
+<button class="boton-precios" id="btn-precios">
+    Precios
+</button>
+
+<div class="lista-precios" id="lista-precios">
+    <h3>Lista de Precios</h3>
+    <p>1/2 docena de sorrentinos <span class="precio-item">$5.200</span></p>
+    <p>1 docena de sorrentinos <span class="precio-item">$9.800</span></p>
+    <p class="nota-verde">(cualquiera de los gustos)</p>
+    <p>Agnolotis porción <span class="precio-item">$4.700</span></p>
+    <p>Panzottis porción <span class="precio-item">$4.500</span></p>
+    <p>Tallarines porción <span class="precio-item">$3.900</span></p>
+    <p>Malfatti porción <span class="precio-item">$3.200</span></p>
+    <p>Frasco de berenjenas en escabeche <span class="precio-item">$5.900</span></p>
 </div>
 
 <button class="boton-musica" id="activar-sonido">
@@ -614,11 +758,17 @@ document.getElementById("btn-especialidades");
 const btnRecetas =
 document.getElementById("btn-recetas");
 
+const btnAliados =
+document.getElementById("btn-aliados");
+
 const acordeonEspecialidades =
 document.getElementById("acordeon-especialidades");
 
 const acordeonRecetas =
 document.getElementById("acordeon-recetas");
+
+const acordeonAliados =
+document.getElementById("acordeon-aliados");
 
 btnEspecialidades.addEventListener("click", () => {
 
@@ -628,6 +778,7 @@ btnEspecialidades.addEventListener("click", () => {
     : "block";
 
     acordeonRecetas.style.display = "none";
+    acordeonAliados.style.display = "none";
 
 });
 
@@ -639,6 +790,19 @@ btnRecetas.addEventListener("click", () => {
     : "block";
 
     acordeonEspecialidades.style.display = "none";
+    acordeonAliados.style.display = "none";
+
+});
+
+btnAliados.addEventListener("click", () => {
+
+    acordeonAliados.style.display =
+    acordeonAliados.style.display === "block"
+    ? "none"
+    : "block";
+
+    acordeonEspecialidades.style.display = "none";
+    acordeonRecetas.style.display = "none";
 
 });
 
@@ -844,6 +1008,25 @@ modal.addEventListener("click", e => {
         modal.style.display = "none";
     }
 
+});
+
+/* =======================
+   CONTROL DE PRECIOS
+======================= */
+
+const btnPrecios = document.getElementById("btn-precios");
+const listaPrecios = document.getElementById("lista-precios");
+
+btnPrecios.addEventListener("click", (e) => {
+    e.stopPropagation();
+    listaPrecios.style.display =
+        listaPrecios.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", (e) => {
+    if (!listaPrecios.contains(e.target) && e.target !== btnPrecios) {
+        listaPrecios.style.display = "none";
+    }
 });
 
 /* =======================
