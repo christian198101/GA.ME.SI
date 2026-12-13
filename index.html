@@ -358,6 +358,20 @@ h2{
         right:15px;
         max-width:none;
     }
+
+    #activar-audio-video{
+        bottom:20px;
+        left:15px;
+        padding:10px 15px;
+        font-size:14px;
+    }
+
+    #saltar-video{
+        bottom:20px;
+        right:15px;
+        padding:10px 15px;
+        font-size:14px;
+    }
 }
 
 /* ======== VIDEO INTRO ======== */
@@ -380,19 +394,45 @@ h2{
     object-fit:contain;
 }
 
+#activar-audio-video{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    background:rgba(20,10,5,.85);
+    color:#ffd27f;
+    border:2px solid #d4af37;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:1000001;
+    box-shadow:0 4px 15px rgba(0,0,0,.7);
+    transition:.25s ease;
+}
+
+#activar-audio-video:hover{
+    transform:scale(1.05);
+}
+
 #saltar-video{
     position:absolute;
     bottom:25px;
     right:25px;
-    background:rgba(0,0,0,.7);
+    background:rgba(0,0,0,.75);
     color:#E6C75A;
     border:1px solid #d4af37;
-    padding:10px 20px;
-    border-radius:8px;
-    font-size:15px;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
     font-weight:bold;
     cursor:pointer;
     z-index:1000001;
+    transition:.25s ease;
+}
+
+#saltar-video:hover{
+    transform:scale(1.05);
 }
 
 /* ======== POPUP PROMO ======== */
@@ -467,11 +507,12 @@ h2{
 
 <body>
 
-<!-- VIDEO INTRO DE 15 SEGUNDOS -->
+<!-- VIDEO INTRO DE 17 SEGUNDOS -->
 <div id="video-intro-overlay" class="video-intro-overlay">
     <video id="video-intro" autoplay muted playsinline>
         <source src="video/intro.mp4" type="video/mp4">
     </video>
+    <button id="activar-audio-video">🔊 Activar sonido</button>
     <button id="saltar-video">Saltar</button>
 </div>
 
@@ -801,6 +842,7 @@ h2{
 
 const videoOverlay = document.getElementById("video-intro-overlay");
 const videoIntro = document.getElementById("video-intro");
+const btnAudioVideo = document.getElementById("activar-audio-video");
 const btnSaltarVideo = document.getElementById("saltar-video");
 const popupPromo = document.getElementById("promo-popup");
 const cerrarPopup = document.getElementById("cerrar-popup");
@@ -812,18 +854,42 @@ function finalizarIntroYMostrarPopup() {
     introFinalizada = true;
 
     videoIntro.pause();
+    videoIntro.muted = true;
     videoOverlay.style.display = "none";
     popupPromo.style.display = "flex";
 }
 
+// Boton para activar/silenciar audio del video
+btnAudioVideo.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (videoIntro.muted) {
+        videoIntro.muted = false;
+        videoIntro.play();
+        btnAudioVideo.textContent = "🔇 Silenciar";
+    } else {
+        videoIntro.muted = true;
+        btnAudioVideo.textContent = "🔊 Activar sonido";
+    }
+});
+
+// Si el usuario toca el video mientras esta en silencio, activa el audio
+videoOverlay.addEventListener("click", (e) => {
+    if (e.target !== btnSaltarVideo && e.target !== btnAudioVideo && videoIntro.muted) {
+        videoIntro.muted = false;
+        videoIntro.play();
+        btnAudioVideo.textContent = "🔇 Silenciar";
+    }
+});
+
 // Cuando el video termina de reproducirse
 videoIntro.addEventListener("ended", finalizarIntroYMostrarPopup);
 
-// Temporizador de seguridad de 15 segundos
-const temporizadorVideo = setTimeout(finalizarIntroYMostrarPopup, 15000);
+// Temporizador de seguridad de 18 segundos
+const temporizadorVideo = setTimeout(finalizarIntroYMostrarPopup, 18000);
 
 // Si el usuario presiona "Saltar"
-btnSaltarVideo.addEventListener("click", () => {
+btnSaltarVideo.addEventListener("click", (e) => {
+    e.stopPropagation();
     clearTimeout(temporizadorVideo);
     finalizarIntroYMostrarPopup();
 });
